@@ -1,7 +1,7 @@
 
-/* =========================
-   1. GLOBAL STYLING
-========================= */
+/* =====================================
+   1. GLOBAL STYLES AND THEME VARIABLES
+===================================== */
 
 :root {
     --primary: #2563eb;
@@ -10,6 +10,16 @@
     --surface: #f5f7fb;
     --text: #172033;
     --border: #e2e8f0;
+    --card-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-mode {
+    --background: #111827;
+    --surface: #1e293b;
+    --text: #f1f5f9;
+    --secondary: #cbd5e1;
+    --border: #334155;
+    --card-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
 }
 
 * {
@@ -27,23 +37,42 @@ body {
     font-family: 'Poppins', sans-serif;
     background: var(--background);
     color: var(--text);
-    transition: background 0.3s, color 0.3s;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+section {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.alternate-section {
+    background-color: var(--surface);
+}
+
+p {
+    color: var(--secondary);
 }
 
 
-/* =========================
+/* =====================================
    2. NAVBAR
-========================= */
+===================================== */
 
 .navbar {
     background: var(--background);
     padding: 15px 0;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    animation: navbarSlide 0.8s ease;
+    transition: background-color 0.3s ease;
 }
 
 .navbar-brand {
     font-size: 28px;
     font-weight: 800;
+    color: var(--text);
+}
+
+.navbar-brand:hover {
     color: var(--text);
 }
 
@@ -57,26 +86,51 @@ body {
     font-size: 14px;
     font-weight: 500;
     margin-left: 15px;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.navbar .nav-link:hover {
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
     color: var(--primary);
 }
 
+.navbar .nav-link:hover {
+    transform: translateY(-2px);
+}
+
+body.dark-mode .navbar-toggler {
+    border-color: var(--border);
+}
+
+body.dark-mode .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+/* Theme button */
+
 .theme-btn {
-    border: none;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
     background: var(--surface);
     color: var(--text);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
     cursor: pointer;
+    font-size: 18px;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: rotate(15deg) scale(1.08);
 }
 
 
-/* =========================
+/* =====================================
    3. HERO SECTION
-========================= */
+===================================== */
 
 .hero-section {
     min-height: 100vh;
@@ -84,6 +138,12 @@ body {
     align-items: center;
     padding: 130px 0 70px;
     background: var(--surface);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    animation: heroFadeIn 1.2s ease forwards;
 }
 
 .hero-intro {
@@ -96,11 +156,13 @@ body {
     font-size: clamp(40px, 6vw, 65px);
     font-weight: 800;
     margin-bottom: 15px;
+    color: var(--text);
 }
 
 .hero-section h2 {
     font-size: clamp(22px, 3vw, 32px);
     font-weight: 600;
+    color: var(--text);
 }
 
 .hero-section h2 span {
@@ -109,7 +171,6 @@ body {
 
 .hero-description {
     max-width: 550px;
-    color: var(--secondary);
     line-height: 1.9;
     margin: 25px 0;
 }
@@ -124,6 +185,12 @@ body {
     padding: 12px 22px;
     border-radius: 8px;
     font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
 .social-links {
@@ -143,10 +210,23 @@ body {
     transform: translateY(-4px);
 }
 
+/* Typing effect */
 
-/* =========================
+#typing-text {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+#typing-text::after {
+    content: "|";
+    margin-left: 4px;
+    animation: blinkCursor 0.7s infinite;
+}
+
+
+/* =====================================
    4. PROFILE IMAGE
-========================= */
+===================================== */
 
 .profile-wrapper {
     position: relative;
@@ -168,6 +248,11 @@ body {
     object-fit: cover;
     position: absolute;
     z-index: 2;
+    transition: transform 0.4s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
 }
 
 .profile-placeholder {
@@ -177,16 +262,65 @@ body {
 }
 
 
-/* =========================
-   5. COMMON SECTIONS
-========================= */
+/* =====================================
+   5. TECHNOLOGY STICKERS
+===================================== */
+
+.tech-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 45px;
+}
+
+.tech-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    animation: floating 3s ease-in-out infinite;
+}
+
+.tech-item img {
+    width: 35px;
+    height: 35px;
+}
+
+.tech-item span {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.tech-item:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.tech-item:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.tech-item:nth-child(4) {
+    animation-delay: 0.9s;
+}
+
+.tech-item:nth-child(5) {
+    animation-delay: 1.2s;
+}
+
+
+/* =====================================
+   6. COMMON SECTIONS
+===================================== */
 
 .section-padding {
     padding: 90px 0;
-}
-
-.alternate-section {
-    background: var(--surface);
 }
 
 .section-heading {
@@ -202,6 +336,7 @@ body {
 }
 
 .section-heading h2 {
+    color: var(--text);
     font-size: 36px;
     font-weight: 800;
 }
@@ -211,45 +346,55 @@ body {
 }
 
 
-/* =========================
-   6. ABOUT
-========================= */
+/* =====================================
+   7. ABOUT SECTION
+===================================== */
 
 #about h3 {
+    color: var(--text);
     font-weight: 700;
     margin-bottom: 20px;
 }
 
+#about h5 {
+    color: var(--text);
+}
+
 #about p {
-    color: var(--secondary);
     line-height: 1.9;
 }
 
 .about-card {
     background: var(--surface);
+    color: var(--text);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 25px;
 }
 
-.about-card h4 {
-    font-size: 17px;
-    font-weight: 700;
+.about-card h4,
+.about-card h5 {
+    color: var(--text);
+}
+
+.about-card p {
+    margin-bottom: 10px;
 }
 
 
-/* =========================
-   7. SKILLS
-========================= */
+/* =====================================
+   8. SKILLS
+===================================== */
 
 .skill-card {
     background: var(--background);
+    color: var(--text);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 30px 15px;
     text-align: center;
     height: 100%;
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .skill-card i {
@@ -258,20 +403,21 @@ body {
 }
 
 .skill-card h5 {
+    color: var(--text);
     font-size: 16px;
     font-weight: 600;
     margin-top: 15px;
 }
 
 .skill-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: var(--card-shadow);
 }
 
 
-/* =========================
-   8. PROJECT FILTERS
-========================= */
+/* =====================================
+   9. PROJECT FILTERS
+===================================== */
 
 .project-filters {
     display: flex;
@@ -298,22 +444,24 @@ body {
 }
 
 
-/* =========================
-   9. PROJECT CARDS
-========================= */
+/* =====================================
+   10. PROJECT CARDS
+===================================== */
 
 .project-card {
     background: var(--background);
+    color: var(--text);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 30px;
     height: 100%;
-    transition: 0.3s;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .project-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
 }
 
 .project-icon {
@@ -323,12 +471,12 @@ body {
 }
 
 .project-card h4 {
+    color: var(--text);
     font-size: 21px;
     font-weight: 700;
 }
 
 .project-card p {
-    color: var(--secondary);
     line-height: 1.8;
 }
 
@@ -346,25 +494,34 @@ body {
     border-radius: 5px;
 }
 
+.project-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .project-item {
     transition: opacity 0.25s ease;
 }
 
 
-/* =========================
-   10. EXPERIENCE
-========================= */
+/* =====================================
+   11. EXPERIENCE
+===================================== */
 
 .experience-card {
     background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-left: 4px solid var(--primary);
     border-radius: 8px;
     padding: 25px;
     margin-bottom: 25px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    box-shadow: var(--card-shadow);
 }
 
 .experience-card h4 {
+    color: var(--text);
     font-weight: 700;
 }
 
@@ -374,16 +531,29 @@ body {
 }
 
 
-/* =========================
-   11. CONTACT
-========================= */
+/* =====================================
+   12. CONTACT
+===================================== */
+
+#contact h3 {
+    color: var(--text);
+}
+
+#contact .form-label {
+    color: var(--text);
+}
 
 #contact .form-control {
     padding: 13px;
     border-radius: 8px;
     background: var(--surface);
     color: var(--text);
-    border-color: var(--border);
+    border: 1px solid var(--border);
+}
+
+#contact .form-control::placeholder {
+    color: var(--secondary);
+    opacity: 0.8;
 }
 
 #contact .form-control:focus {
@@ -392,14 +562,13 @@ body {
 }
 
 #contact p {
-    color: var(--secondary);
     line-height: 2;
 }
 
 
-/* =========================
-   12. FOOTER
-========================= */
+/* =====================================
+   13. FOOTER
+===================================== */
 
 .footer {
     background: #111827;
@@ -408,6 +577,7 @@ body {
 }
 
 .footer h4 {
+    color: white;
     font-size: 27px;
     font-weight: 800;
 }
@@ -418,33 +588,75 @@ body {
 }
 
 
-/* =========================
-   13. DARK MODE
-========================= */
+/* =====================================
+   14. SCROLL REVEAL
+===================================== */
 
-body.dark-mode {
-    --background: #111827;
-    --surface: #1e293b;
-    --text: #f1f5f9;
-    --secondary: #cbd5e1;
-    --border: #334155;
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-body.dark-mode .navbar-toggler {
-    background-color: #ffffff;
-}
-
-body.dark-mode .navbar-toggler-icon {
-    filter: invert(1);
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 
-/* =========================
-   14. MOBILE RESPONSIVE
-========================= */
+/* =====================================
+   15. ANIMATION KEYFRAMES
+===================================== */
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes blinkCursor {
+    0%, 50% {
+        opacity: 1;
+    }
+
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+@keyframes navbarSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+   16. RESPONSIVE DESIGN
+
 
 @media (max-width: 991px) {
-
     .navbar-collapse {
         padding-top: 15px;
     }
@@ -456,6 +668,7 @@ body.dark-mode .navbar-toggler-icon {
 
     .hero-section {
         text-align: center;
+        padding-top: 120px;
     }
 
     .hero-description {
@@ -473,14 +686,9 @@ body.dark-mode .navbar-toggler-icon {
         width: 240px;
         height: 240px;
     }
-
-    .hero-section {
-        padding-top: 120px;
-    }
 }
 
 @media (max-width: 576px) {
-
     .section-padding {
         padding: 65px 0;
     }
@@ -501,4 +709,60 @@ body.dark-mode .navbar-toggler-icon {
     .project-card {
         padding: 22px;
     }
+
+    .tech-stickers {
+        gap: 10px;
+    }
+
+    .tech-item {
+        padding: 9px 12px;
+    }
+
+    .tech-item img {
+        width: 27px;
+        height: 27px;
+    }
+
+    .tech-item span {
+        font-size: 12px;
+    }
+}
+
+
+/* =====================================
+   17. ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+.profile-image {
+    width: 280px;
+    height: 280px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid var(--primary);
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.25);
+}
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    display: block;
 }
